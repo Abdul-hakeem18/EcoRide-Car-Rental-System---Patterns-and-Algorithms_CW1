@@ -1,0 +1,75 @@
+Testing Session - Nov 15, 2025
+================================
+
+Test 1: Vehicle Creation
+------------------------
+Created CAR001 - Toyota Aqua
+Daily rate: 5000
+Status: Available
+✓ PASSED
+
+Test 2: Customer Registration
+-----------------------------
+Customer: John Doe
+NIC: 950123456V
+Email: john@test.com
+Generated ID: CUST0001
+✓ PASSED
+
+Test 3: Booking Validation
+---------------------------
+Attempt 1: 2 days advance
+Result: FAILED (as expected - needs 3 days)
+Message: "Booking must be made at least 3 days in advance"
+✓ Validation working!
+
+Attempt 2: 3 days advance
+Start: 2025-11-18
+End: 2025-11-21
+Result: PASSED
+Booking ID: BOOK0001
+✓ PASSED
+
+Test 4: Invoice Calculation
+---------------------------
+Base: 5000 x 3 = 15000
+Extra km: 250 < 300 free = 0
+Discount: 0 (less than 7 days)
+Subtotal: 15000
+Tax: 1500 (10%)
+Total: 16500
+Deposit: -5000
+Final: 11500
+✓ Calculation correct!
+
+Test 5: Discount Test (7 days)
+-------------------------------
+Days: 7
+Base: 5000 x 7 = 35000
+Discount: 3500 (10%)
+After discount: 31500
+Tax: 3150
+Total: 34650
+Deposit: -5000
+Final: 29650
+✓ PASSED
+
+Issues Found During Testing:
+----------------------------
+1. Initially forgot to update vehicle status after booking
+   Fixed in BookingManager.php line 156
+   
+2. Date calculation was returning 0 for same-day
+   Added check: return days > 0 ? days : 1
+   Fixed in Booking.php
+   
+3. Invoice was applying discount AFTER tax (wrong!)
+   Reordered: discount first, then tax
+   Fixed in Invoice.php
+
+Notes:
+------
+- All CRUD operations tested manually
+- Edge cases checked (0 km, negative values, etc.)
+- Business rules enforced correctly
+- Ready for final submission
